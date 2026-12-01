@@ -1,0 +1,62 @@
+import { Plan } from '../types';
+
+export const PLANS: Plan[] = [
+  {
+    id: 'plan-basic',
+    name: '베이직 플랜',
+    badge: '기본형',
+    subtitle: '지정한 1개 지점 집중 이용 회원',
+    monthlyPrice: 39000,
+    annualMonthlyPrice: 31200,
+    initialFee: 30000,
+    isBest: false,
+    features: [
+      '지정 등록 지점 1곳 이용',
+      '최신 웨이트 & 유산소 기구 무제한',
+      '운동복 및 샤워실/사우나 무료',
+      '스포애니 앱 모바일 출입증 발급',
+      '기본 체성분 InBody 자율 측정',
+    ],
+    excludedFeatures: [
+      '전국 타 지점 교차 이용 불가',
+      '무료 GX 프로그램 미포함',
+      '1:1 PT 무료 체험권 미포함',
+    ],
+  },
+  {
+    id: 'plan-smart',
+    name: '스마트 멤버십',
+    badge: 'BEST 인기 1위',
+    subtitle: '전국 100여 개 지점 무제한 자유 이용',
+    monthlyPrice: 49000,
+    annualMonthlyPrice: 39200,
+    initialFee: 30000,
+    isBest: true,
+    features: [
+      '전국 100여 개 스포애니 직영점 무제한 교차 이용',
+      '무료 GX 프로그램 무제한 참여 (요가, 줌바, 댄스 등)',
+      '1:1 P.T 전문 오리엔테이션 체험권 1회 무료',
+      'InBody 스마트 체분석 데이터 앱 실시간 연동',
+      '동반 1인 주말 무료 입장 쿠폰 (월 1회)',
+      '언제든 위약금 0원 원클릭 모바일 해지 가능',
+    ],
+  },
+  {
+    id: 'plan-pt',
+    name: '1:1 PT 패키지',
+    badge: '프리미엄 밀착 케어',
+    subtitle: '전문 트레이너와 함께하는 목표 달성 플랜',
+    monthlyPrice: 149000,
+    annualMonthlyPrice: 129000,
+    initialFee: 0,
+    isBest: false,
+    features: [
+      '스마트 멤버십 전국 직영점 혜택 전체 기본 포함',
+      '국가공인 전문 트레이너 월 2회 1:1 맞춤 세션',
+      '개인별 체형 분석 및 1:1 맞춤 식단표 제공',
+      '개인 전용 락커 100% 무료 제공',
+      '신규 가입비 30,000원 전액 면제',
+      '24시간 트레이너 1:1 카카오톡 피드백 상담',
+    ],
+  },
+];

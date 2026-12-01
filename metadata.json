@@ -1,0 +1,6 @@
+{
+  "name": "스포애니 (SpoAny) 피트니스 구독 & 시즌 프로모션",
+  "description": "대한민국 No.1 피트니스 스포애니(SpoAny) 공식 리디자인 웹사이트: 전국 100여 개 직영 지점 무제한 구독, 시즌별 특별 프로모션(추석·새해·여름 등), 스마트 모바일 출입증 및 실시간 지점·GX 예약",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

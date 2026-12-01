@@ -1,0 +1,251 @@
+import { Promotion } from '../types';
+
+export const PROMOTIONS: Promotion[] = [
+  {
+    id: 'promo-chuseok',
+    season: 'chuseok',
+    badge: '🌕 한가위 특별전',
+    title: '추석 황금연휴 칼로리 리셋 & 가족 1+1 패스',
+    subtitle: '명절 기름진 음식 걱정 끝! 가족·친구와 함께 뛰는 특별 혜택',
+    tagline: '보름달처럼 꽉 찬 혜택! 스마트 멤버십 3+1 개월 연장 + PT 3회 쿠폰',
+    discountHighlight: '최대 45% 환산 혜택 + 3+1 개월',
+    discountRate: 0.25,
+    extraMonths: 1,
+    bonusValueKrw: 180000,
+    couponCode: 'CHUSEOK2026',
+    themeColor: {
+      accent: '#F59E0B', // amber gold
+      border: 'rgba(245, 158, 11, 0.4)',
+      bgGradient: 'from-amber-950/40 via-zinc-900 to-zinc-950',
+      badgeBg: 'bg-amber-500/20',
+      badgeText: 'text-amber-400',
+    },
+    benefits: [
+      {
+        icon: 'gift',
+        title: '3개월 등록 시 +1개월 무료 추가 (3+1)',
+        desc: '총 4개월 동안 전국 100여 개 지점을 제약 없이 무제한 이용',
+      },
+      {
+        icon: 'users',
+        title: '가족·친구 동반 30일 무료 모바일 패스',
+        desc: '등록 즉시 지정 1인에게 선물할 수 있는 1개월 모바일 바코드 발급',
+      },
+      {
+        icon: 'dumbbell',
+        title: '명절 지방 컷팅 1:1 PT 3회 이용권',
+        desc: '전문 트레이너의 체성분 분석 & 급찐급빠 맞춤 운동 루틴 코칭',
+      },
+      {
+        icon: 'shield-check',
+        title: '가입비 30,000원 전액 면제',
+        desc: '신규 회원 가입비 100% 면제로 초기 진입 부담 제로',
+      },
+    ],
+    gifts: [
+      '스포애니 프리미엄 쉐이커 보틀 (750ml)',
+      '단백질 프로틴 바 & 아미노 드링크 팩',
+      '개인 락커 & 전용 운동복 1개월 무료',
+    ],
+    daysLeft: 5,
+    endDateStr: '2026.09.25 (추석 연휴 마감)',
+    isPopular: true,
+  },
+  {
+    id: 'promo-newyear',
+    season: 'newyear',
+    badge: '🌅 신년 새해 특별전',
+    title: '새해 작심삼일 타파! 12+3개월 얼리버드 프리패스',
+    subtitle: '2027년 가장 건강하고 당당한 나를 만드는 15개월 마스터 플랜',
+    tagline: '연간 스마트권 등록 시 3개월 무료 추가(총 15개월) + InBody 정밀 플래너',
+    discountHighlight: '연간권 30% 할인 + 3개월 무료 증정',
+    discountRate: 0.30,
+    extraMonths: 3,
+    bonusValueKrw: 240000,
+    couponCode: 'NEWYEAR123',
+    themeColor: {
+      accent: '#E50914', // classic SpoAny red
+      border: 'rgba(229, 9, 20, 0.45)',
+      bgGradient: 'from-red-950/40 via-zinc-900 to-zinc-950',
+      badgeBg: 'bg-red-500/20',
+      badgeText: 'text-red-400',
+    },
+    benefits: [
+      {
+        icon: 'calendar-plus',
+        title: '12개월 등록 시 +3개월 무료 (총 15개월)',
+        desc: '월 3만원대 파격적인 비용으로 사계절 내내 전국 직영 지점 자유 이용',
+      },
+      {
+        icon: 'activity',
+        title: '스마트 인바디 정밀 다이어리 1년권',
+        desc: '모바일 앱과 실시간 연동되어 골격근/체지방 변화를 AI가 정밀 분석',
+      },
+      {
+        icon: 'award',
+        title: '새해 목표 달성 시 5만원 페이백 챌린지',
+        desc: '월 12회 이상 출석 3개월 연속 달성 시 운동용품 상품권 지급',
+      },
+      {
+        icon: 'zap',
+        title: '1:1 PT 무료 오리엔테이션 2회권',
+        desc: '운동 초보자도 기구 사용법과 3대 운동 자세를 확실하게 마스터',
+      },
+    ],
+    gifts: [
+      '스포애니 시그니처 짐백(Gym Bag)',
+      '고급 극세사 스포츠 타월 2종 세트',
+      '신규 가입비 30,000원 전액 지원',
+    ],
+    daysLeft: 8,
+    endDateStr: '2027.01.31 (신년 선착순 300명)',
+    isPopular: true,
+  },
+  {
+    id: 'promo-summer',
+    season: 'summer',
+    badge: '🔥 썸머 버닝 특별전',
+    title: '핫바디 썸머 비치! 8주 바디프로필 집중 챌린지',
+    subtitle: '올여름 완벽한 복근과 애플힙! 단 8주 만에 완성하는 집중 다이어트',
+    tagline: '스마트 멤버십 2개월 + PT 10회 패키지 35% 할인 + 태닝 제휴 지원',
+    discountHighlight: 'PT 패키지 35% 할인 + 굿즈 패키지',
+    discountRate: 0.35,
+    extraMonths: 0,
+    bonusValueKrw: 220000,
+    couponCode: 'SUMMERBODY',
+    themeColor: {
+      accent: '#06B6D4', // cyan energetic
+      border: 'rgba(6, 182, 212, 0.4)',
+      bgGradient: 'from-cyan-950/40 via-zinc-900 to-zinc-950',
+      badgeBg: 'bg-cyan-500/20',
+      badgeText: 'text-cyan-400',
+    },
+    benefits: [
+      {
+        icon: 'flame',
+        title: '8주 단기 집중 체지방 컷팅 프로그램',
+        desc: '체류시간이 적어도 최대 칼로리를 소모하는 HIIT & 타바타 루틴',
+      },
+      {
+        icon: 'sun',
+        title: '전 지점 프리미엄 사우나 & 냉온탕 무제한',
+        desc: '운동 후 지친 근육의 젖산을 즉각 배출하는 힐링 스파 시설',
+      },
+      {
+        icon: 'percent',
+        title: '1:1 PT 10회권 35% 즉시 추가 할인',
+        desc: '바디프로필 전문 트레이너의 밀착 식단 체크 & 포징 지도',
+      },
+      {
+        icon: 'coffee',
+        title: '스포애니 제휴 샐러드 & 단백질 밀키트 20% 할인',
+        desc: '굶지 않고 맛있게 감량하는 스마트 다이어트 식단 연계',
+      },
+    ],
+    gifts: [
+      '스포애니 썸머 쿨링 스포츠 타월',
+      'BCAA & 수분 보충 전해질 파우더팩',
+      '바디프로필 스튜디오 제휴 촬영 20만원 할인권',
+    ],
+    daysLeft: 12,
+    endDateStr: '2026.07.31 (여름 한정 프로모션)',
+  },
+  {
+    id: 'promo-spring',
+    season: 'spring',
+    badge: '🌸 봄맞이 리프레시',
+    title: '새 학기 & 새 봄맞이 첫 달 50% 반값 챌린지',
+    subtitle: '겨울 동안 굳었던 몸을 깨우는 산뜻한 봄맞이 피트니스 스타트',
+    tagline: '스마트 멤버십 첫 달 반값(월 24,500원) + GX 요가/필라테스 무료 오픈',
+    discountHighlight: '첫 달 50% 반값 + GX 전 강좌 무료',
+    discountRate: 0.50,
+    extraMonths: 0,
+    bonusValueKrw: 120000,
+    couponCode: 'SPRING50',
+    themeColor: {
+      accent: '#EC4899', // pink blossom
+      border: 'rgba(236, 72, 153, 0.4)',
+      bgGradient: 'from-pink-950/40 via-zinc-900 to-zinc-950',
+      badgeBg: 'bg-pink-500/20',
+      badgeText: 'text-pink-400',
+    },
+    benefits: [
+      {
+        icon: 'sparkles',
+        title: '첫 달 구독료 파격 50% 할인 (24,500원)',
+        desc: '위약금 없이 가볍게 시작하고 언제든지 자유롭게 연장/해지 가능',
+      },
+      {
+        icon: 'heart-pulse',
+        title: 'GX 필라테스 & 플라잉 요가 무료 참여',
+        desc: '자세 교정과 코어 강화를 위한 전문 강사진의 주 20타임 수업',
+      },
+      {
+        icon: 'user-plus',
+        title: '친구와 함께 가입 시 락커 3개월 무료',
+        desc: '친구 추천인 코드 입력 시 두 분 모두 개인 전용 락커 지원',
+      },
+      {
+        icon: 'smile',
+        title: '초보자 안심 헬퍼(Helper) 매칭 서비스',
+        desc: '헬스장이 낯선 초보 회원을 위한 1:1 기구 사용 가이드 투어',
+      },
+    ],
+    gifts: [
+      '스포애니 에코 짐쌕',
+      '필라테스 & 요가 미끄럼 방지 삭스',
+      '인바디 정밀 측정 및 건강 분석표',
+    ],
+    daysLeft: 15,
+    endDateStr: '2026.04.15 (봄 시즌 리프레시)',
+  },
+  {
+    id: 'promo-blackfriday',
+    season: 'blackfriday',
+    badge: '🖤 블랙 프라이데이',
+    title: '연중 최대 메가 세일! 스마트 멤버십 평생 락-인 월 29,900원',
+    subtitle: '일 년에 단 한 번! 다시 오지 않을 스포애니 역대 최저가 한정 특가',
+    tagline: '선착순 100명 한정! 해지할 때까지 영구 유지되는 평생 특가 혜택',
+    discountHighlight: '선착순 100명 월 29,900원 종신 락인',
+    discountRate: 0.39,
+    extraMonths: 0,
+    bonusValueKrw: 260000,
+    couponCode: 'BLACKFRIDAY',
+    themeColor: {
+      accent: '#A855F7', // electric purple
+      border: 'rgba(168, 85, 247, 0.45)',
+      bgGradient: 'from-purple-950/40 via-zinc-900 to-zinc-950',
+      badgeBg: 'bg-purple-500/20',
+      badgeText: 'text-purple-400',
+    },
+    benefits: [
+      {
+        icon: 'lock',
+        title: '스마트 멤버십 평생 월 29,900원 보장',
+        desc: '구독을 유지하는 동안 인상 없이 영구적으로 40% 할인 금액 적용',
+      },
+      {
+        icon: 'globe',
+        title: '전국 100여 개 지점 24시간 연중무휴 프리패스',
+        desc: '수도권 어디든 출퇴근길, 주말 가리지 않고 자유로운 지점 이동',
+      },
+      {
+        icon: 'shirt',
+        title: '운동복 + 땀수건 + 락커 올인원 무상 지원',
+        desc: '월 2만원 상당의 부가 서비스 비용 0원 무료 프로모션',
+      },
+      {
+        icon: 'check-circle',
+        title: '언제든 위약금 0원 원클릭 모바일 해지',
+        desc: '약정에 묶이지 않고 원하는 달에 앱에서 자유롭게 해지 가능',
+      },
+    ],
+    gifts: [
+      '스포애니 한정판 블랙 매트 텀블러',
+      '프리미엄 헬스 스트랩 & 손목 보호대',
+      '전국 지점 VIP 게스트 1일 무료 입장권 3매',
+    ],
+    daysLeft: 3,
+    endDateStr: '2026.11.30 (선착순 마감 임박)',
+  },
+];

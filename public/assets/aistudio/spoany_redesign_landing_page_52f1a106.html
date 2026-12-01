@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스포애니 (SpoAny) | 대한민국 No.1 피트니스 구독 서비스</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Pretendard-like Sans-serif Stack) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#E50914',
+                            redHover: '#C10711',
+                            redGlow: 'rgba(229, 9, 20, 0.4)',
+                            darkBg: '#121214',
+                            cardBg: '#1E1E22',
+                            border: '#2E2E35'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                        poppins: ['"Poppins"', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'glow': '0 0 25px -5px rgba(229, 9, 20, 0.5)',
+                        'card': '0 8px 32px 0 rgba(0, 0, 0, 0.37)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #121214;
+            color: #F4F4F5;
+            font-family: 'Noto Sans KR', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(30, 30, 34, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card-hover:hover {
+            transform: translateY(-6px);
+            border-color: rgba(229, 9, 20, 0.5);
+            box-shadow: 0 12px 30px -10px rgba(229, 9, 20, 0.3);
+        }
+        .hero-bg {
+            background: linear-gradient(180deg, rgba(18, 18, 20, 0.7) 0%, rgba(18, 18, 20, 0.95) 80%, #121214 100%),
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #FFFFFF 0%, #A1A1AA 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-red {
+            background: linear-gradient(135deg, #FF4B55 0%, #E50914 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121214;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2E2E35;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E50914;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-red selection:text-white">
+
+    <!-- Navigation Bar (GNV) -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-md bg-brand-darkBg/80 border-b border-white/5" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <span class="font-poppins font-extrabold text-2xl tracking-wider text-white">SPO<span class="text-brand-red">ANY</span></span>
+                    <span class="bg-brand-red/20 text-brand-red text-[10px] font-bold px-2 py-0.5 rounded-full border border-brand-red/30 tracking-widest uppercase">Sub</span>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-zinc-300">
+                    <a href="#why-spoany" class="hover:text-brand-red transition-colors">서비스 소개</a>
+                    <a href="#transformations" class="hover:text-brand-red transition-colors">비포&애프터</a>
+                    <a href="#pricing" class="hover:text-brand-red transition-colors">구독 요금제</a>
+                    <a href="#branch-finder" class="hover:text-brand-red transition-colors">지점 찾기</a>
+                    <a href="#app-experience" class="hover:text-brand-red transition-colors">앱 연동</a>
+                    <a href="#faq" class="hover:text-brand-red transition-colors">FAQ</a>
+                </nav>
+
+                <!-- Desktop CTA Button -->
+                <div class="hidden md:flex items-center gap-4">
+                    <button onclick="openModal('quick-start')" class="bg-brand-red hover:bg-brand-redHover text-white font-bold px-5 py-2.5 rounded-full shadow-glow transition-all duration-300 transform hover:scale-105 text-sm flex items-center gap-2">
+                        <span>구독 시작하기</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-zinc-300 hover:text-white focus:outline-none p-2" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-cardBg/95 backdrop-blur-xl border-b border-white/10 px-4 pt-3 pb-6 space-y-3">
+            <a href="#why-spoany" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-zinc-300 hover:bg-white/5 hover:text-white">서비스 소개</a>
+            <a href="#transformations" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-zinc-300 hover:bg-white/5 hover:text-white">비포&애프터</a>
+            <a href="#pricing" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-zinc-300 hover:bg-white/5 hover:text-white">구독 요금제</a>
+            <a href="#branch-finder" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-zinc-300 hover:bg-white/5 hover:text-white">지점 찾기</a>
+            <a href="#app-experience" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-zinc-300 hover:bg-white/5 hover:text-white">스마트 앱 안내</a>
+            <a href="#faq" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-zinc-300 hover:bg-white/5 hover:text-white">FAQ</a>
+            <div class="pt-2">
+                <button onclick="openModal('quick-start')" class="w-full bg-brand-red text-white font-bold py-3 rounded-xl shadow-glow flex items-center justify-center gap-2">
+                    <span>구독 시작하기</span>
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen hero-bg pt-32 pb-20 flex items-center justify-center overflow-hidden">
+        <!-- Ambient Radial Glows -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-red/15 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Copy & Actions -->
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border-brand-red/30 text-brand-red text-xs sm:text-sm font-semibold tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-brand-red animate-ping"></span>
+                        스포애니 2.0 구독 멤버십 런칭
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-white">
+                        언제, 어디서나.<br/>
+                        <span class="text-gradient-red">내 일상 속에 스포애니.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        전국 100여 개 직영 지점 무제한 이용 | 약정 부담 없는 월 정기 구독<br class="hidden sm:inline"/>
+                        운동을 내 삶의 가장 쉽고 자유로운 루틴으로 만드세요.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <button onclick="openModal('quick-start')" class="w-full sm:w-auto bg-brand-red hover:bg-brand-redHover text-white font-bold px-8 py-4 rounded-xl shadow-glow transition-all duration-300 transform hover:-translate-y-0.5 text-base flex items-center justify-center gap-3">
+                            <span>지금 1초 만에 시작하기</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <a href="#branch-finder" class="w-full sm:w-auto glass-card hover:bg-white/10 text-white font-semibold px-7 py-4 rounded-xl border border-white/15 transition-all duration-300 text-base flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-location-dot text-brand-red"></i>
+                            <span>내 주변 지점 찾기</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust indicators -->
+                    <div class="pt-6 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm text-zinc-400">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-brand-red"></i>
+                            <span>위약금 ZERO 해지 자유</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-brand-red"></i>
+                            <span>전 지점 타월/사우나 무료</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-brand-red"></i>
+                            <span>첫 달 50% 할인 혜택</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive App Preview Mockup -->
+                <div class="lg:col-span-5 relative flex justify-center">
+                    <div class="relative w-full max-w-[340px] sm:max-w-[380px] aspect-[9/18] glass-card rounded-[40px] p-4 shadow-2xl border-white/15 overflow-hidden transform lg:rotate-2 hover:rotate-0 transition-all duration-500">
+                        <!-- Dynamic Phone Notch -->
+                        <div class="absolute top-6 left-1/2 -translate-x-1/2 w-32 h-5 bg-black/80 rounded-full z-20"></div>
+
+                        <!-- Phone Content Screen -->
+                        <div class="w-full h-full bg-[#18181C] rounded-[32px] pt-10 px-5 pb-6 flex flex-col justify-between relative overflow-hidden">
+                            <!-- App Header -->
+                            <div class="flex justify-between items-center pb-3 border-b border-white/10">
+                                <div>
+                                    <div class="text-[10px] text-zinc-400">WELCOME BACK</div>
+                                    <div class="text-sm font-bold text-white flex items-center gap-1">
+                                        김스포 님 <span class="bg-brand-red/20 text-brand-red text-[9px] px-1.5 py-0.2 rounded font-bold">SMART</span>
+                                    </div>
+                                </div>
+                                <div class="w-8 h-8 rounded-full bg-brand-red/20 flex items-center justify-center text-brand-red text-xs">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+                            </div>
+
+                            <!-- Barcode Access Section -->
+                            <div class="my-auto bg-gradient-to-br from-brand-cardBg to-zinc-900 p-5 rounded-2xl border border-white/10 text-center space-y-3 relative overflow-hidden group">
+                                <div class="absolute inset-0 bg-brand-red/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                <div class="text-xs text-zinc-400 font-medium flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-qrcode text-brand-red"></i>
+                                    <span>전국 지점 모바일 스마트 출입증</span>
+                                </div>
+                                <!-- Barcode Visual -->
+                                <div class="bg-white p-3 rounded-lg flex flex-col items-center justify-center space-y-1">
+                                    <div class="flex space-x-1 h-12 items-center">
+                                        <div class="w-1 h-full bg-black"></div>
+                                        <div class="w-2 h-full bg-black"></div>
+                                        <div class="w-0.5 h-full bg-black"></div>
+                                        <div class="w-3 h-full bg-black"></div>
+                                        <div class="w-1.5 h-full bg-black"></div>
+                                        <div class="w-1 h-full bg-black"></div>
+                                        <div class="w-2.5 h-full bg-black"></div>
+                                        <div class="w-0.5 h-full bg-black"></div>
+                                        <div class="w-2 h-full bg-black"></div>
+                                        <div class="w-1 h-full bg-black"></div>
+                                        <div class="w-3 h-full bg-black"></div>
+                                        <div class="w-1 h-full bg-black"></div>
+                                    </div>
+                                    <span class="text-[10px] font-mono tracking-widest text-zinc-800 font-bold">SPO-8829-1004</span>
+                                </div>
+                                <div class="text-[11px] text-emerald-400 font-medium flex items-center justify-center gap-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    <span>실시간 태깅 대기 중</span>
+                                </div>
+                            </div>
+
+                            <!-- Workout Status Widget -->
+                            <div class="grid grid-cols-2 gap-2 text-left">
+                                <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                                    <div class="text-[10px] text-zinc-400">이번 달 출석</div>
+                                    <div class="text-lg font-black text-white">14회 <span class="text-[10px] text-emerald-400 font-normal">▲ 3회</span></div>
+                                </div>
+                                <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                                    <div class="text-[10px] text-zinc-400">최근 이용 지점</div>
+                                    <div class="text-xs font-bold text-white truncate">강남역점 24H</div>
+                                </div>
+                            </div>
+
+                            <!-- App Bottom Nav Bar -->
+                            <div class="flex justify-around pt-2 text-zinc-500 text-xs border-t border-white/5">
+                                <div class="text-brand-red flex flex-col items-center gap-0.5"><i class="fa-solid fa-house"></i><span class="text-[9px]">홈</span></div>
+                                <div class="flex flex-col items-center gap-0.5"><i class="fa-solid fa-map-location-dot"></i><span class="text-[9px]">지점</span></div>
+                                <div class="flex flex-col items-center gap-0.5"><i class="fa-solid fa-chart-line"></i><span class="text-[9px]">리포트</span></div>
+                                <div class="flex flex-col items-center gap-0.5"><i class="fa-solid fa-gear"></i><span class="text-[9px]">MY</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Stats Counter Bar -->
+    <section class="border-y border-white/10 bg-brand-cardBg/50 backdrop-blur-md py-10 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-white/10">
+                <div class="pt-4 md:pt-0 space-y-1">
+                    <div class="text-3xl sm:text-4xl font-black text-white font-poppins">
+                        <span class="counter" data-target="100">0</span><span class="text-brand-red">+</span>
+                    </div>
+                    <div class="text-sm text-zinc-400 font-medium">전국 직영 지점 무제한 교차 이용</div>
+                </div>
+                <div class="pt-4 md:pt-0 space-y-1">
+                    <div class="text-3xl sm:text-4xl font-black text-white font-poppins">
+                        <span class="counter-formatted" data-target="1200000">0</span><span class="text-brand-red">+</span>
+                    </div>
+                    <div class="text-sm text-zinc-400 font-medium">누적 회원수 및 신뢰의 피트니스</div>
+                </div>
+                <div class="pt-4 md:pt-0 space-y-1">
+                    <div class="text-3xl sm:text-4xl font-black text-white font-poppins">
+                        <span class="counter" data-target="95">0</span><span class="text-brand-red">%</span>
+                    </div>
+                    <div class="text-sm text-zinc-400 font-medium">24시간 연중무휴 자유운영 지점 비율</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Why SpoAny (USP Cards) -->
+    <section id="why-spoany" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Title -->
+            <div class="text-center space-y-4 max-w-2xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-red">WHY SPOANY</h2>
+                <p class="text-3xl sm:text-4xl font-black text-white">기존 헬스장의 불편함,<br/><span class="text-gradient-red">스포애니가 바꿨습니다.</span></p>
+                <p class="text-zinc-400 text-sm sm:text-base">어디에도 없던 스마트한 피트니스 라이프 스타일을 경험하세요.</p>
+            </div>
+
+            <!-- 3 Glassmorphism Cards -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glass-card glass-card-hover p-8 rounded-3xl space-y-6 relative group overflow-hidden">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-route"></i>
+                    </div>
+                    <div class="space-y-3">
+                        <h3 class="text-xl font-bold text-white">어디서나 자유롭게 (Free Mobility)</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed">
+                            평일엔 회사 근처 지점에서, 주말엔 집 앞 지점에서! 스마트 멤버십 하나로 전국 100여 개 직영점을 제약 없이 이용 가능합니다.
+                        </p>
+                    </div>
+                    <div class="pt-2 text-xs font-bold text-brand-red flex items-center gap-1">
+                        <span>전국 지점 안내 보기</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card glass-card-hover p-8 rounded-3xl space-y-6 relative group overflow-hidden border-brand-red/30">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div class="space-y-3">
+                        <h3 class="text-xl font-bold text-white">약정·위약금 ZERO (Zero Risk)</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed">
+                            1년/2년 단위에 묶이는 비합리적인 계약은 그만. 원하는 기간만큼 1달 단위 정기 결제로 위약금 걱정 없이 언제든 일시정지 및 해지하세요.
+                        </p>
+                    </div>
+                    <div class="pt-2 text-xs font-bold text-brand-red flex items-center gap-1">
+                        <span>구독 정책 자세히 보기</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card glass-card-hover p-8 rounded-3xl space-y-6 relative group overflow-hidden">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <div class="space-y-3">
+                        <h3 class="text-xl font-bold text-white">스마트 앱 케어 (Smart Tech)</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed">
+                            실물 카드 없는 모바일 바코드 1초 출입은 기본. InBody 인바디 데이터 자동 연동 및 실시간 GX/PT 원터치 예약까지 지능형 케어.
+                        </p>
+                    </div>
+                    <div class="pt-2 text-xs font-bold text-brand-red flex items-center gap-1">
+                        <span>스포애니 앱 기능 탐색</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW Section: Dramatic Before & After Transformation Gallery -->
+    <section id="transformations" class="py-24 bg-zinc-950/90 relative border-t border-white/5 overflow-hidden">
+        <!-- Ambient background glow -->
+        <div class="absolute top-1/2 left-0 w-96 h-96 bg-brand-red/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-brand-red/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Section Title -->
+            <div class="text-center space-y-4 max-w-2xl mx-auto mb-16">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-red/10 border border-brand-red/30 text-brand-red text-xs font-bold uppercase tracking-widest">
+                    REAL TRANSFORMATION STORIES
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
+                    스포애니와 함께한<br/>
+                    <span class="text-gradient-red">확실하게 체감되는 비포 & 애프터</span>
+                </h2>
+                <p class="text-zinc-400 text-sm sm:text-base">
+                    실제 스포애니 직영 지점에서 탄생한 실제 회원님들의 체형 변화 결과를 직접 슬라이더로 확인해보세요.
+                </p>
+            </div>
+
+            <!-- Transformation Cards Grid -->
+            <div class="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                
+                <!-- Story 1: Male Transformation (New Generated Image) -->
+                <div class="glass-card rounded-3xl p-6 border-brand-red/30 hover:border-brand-red/60 transition-all flex flex-col justify-between space-y-6 relative shadow-glow">
+                    <!-- Highlight Tag -->
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brand-red text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider z-20 shadow-md">
+                        16주 체지방 감량 & 벌크업
+                    </div>
+
+                    <!-- High-Contrast Split Transformation Image Banner -->
+                    <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden select-none shadow-2xl group border border-white/10">
+                        <img src="watermarked_img_12518814505233450700.png" alt="Male Member Before and After Transformation in SpoAny Gym" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    </div>
+
+                    <!-- Story Info & Stats -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] text-brand-red font-bold uppercase tracking-wider">직장인 맞춤 1:1 PT 프로그램</span>
+                                <h3 class="text-lg font-black text-white">직장인 김민준 님 (32세)</h3>
+                            </div>
+                            <span class="bg-brand-red/20 text-brand-red border border-brand-red/40 text-xs font-bold px-3 py-1 rounded-full">
+                                체지방률 26% → 12%
+                            </span>
+                        </div>
+
+                        <!-- Before & After Numerical Data -->
+                        <div class="grid grid-cols-2 gap-2 text-xs bg-black/50 p-3 rounded-xl border border-white/5">
+                            <div class="space-y-1">
+                                <span class="text-zinc-500 text-[10px]">BEFORE (1주 차)</span>
+                                <div class="text-zinc-300 font-medium">체중 <span class="text-white font-bold">84.0kg</span></div>
+                                <div class="text-zinc-300 font-medium">체지방률 <span class="text-white font-bold">26.0%</span></div>
+                            </div>
+                            <div class="space-y-1 border-l border-white/10 pl-3">
+                                <span class="text-brand-red font-bold text-[10px]">AFTER (16주 차)</span>
+                                <div class="text-white font-medium">체중 <span class="text-brand-red font-bold">72.0kg (-12kg)</span></div>
+                                <div class="text-white font-medium">체지방률 <span class="text-emerald-400 font-bold">12.0% (-14%)</span></div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-zinc-400 italic leading-relaxed">
+                            "잦은 야근과 고칼로리 회식으로 불었던 복부 지방이 스포애니 강남점 트레이너님의 밀착 식단 코칭과 근력 루틴 덕분에 단 4개월 만에 완벽한 근육질 상체로 체인지되었습니다."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Story 2: Female Transformation (New Generated Image) -->
+                <div class="glass-card rounded-3xl p-6 border-white/10 hover:border-brand-red/40 transition-all flex flex-col justify-between space-y-6">
+                    <!-- Highlight Tag -->
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-amber-500 text-black text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider z-20 shadow-md">
+                        12주 체형 교정 & 힙업
+                    </div>
+
+                    <!-- High-Contrast Split Transformation Image Banner -->
+                    <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden select-none shadow-2xl group border border-white/10">
+                        <img src="watermarked_img_12518814522851121000.png" alt="Female Member Before and After Posture Correction in SpoAny Gym" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    </div>
+
+                    <!-- Story Info & Stats -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] text-amber-400 font-bold uppercase tracking-wider">자세 교정 & 필라테스 병행</span>
+                                <h3 class="text-lg font-black text-white">프리랜서 이수진 님 (28세)</h3>
+                            </div>
+                            <span class="bg-amber-500/10 text-amber-400 border border-amber-500/30 text-xs font-bold px-3 py-1 rounded-full">
+                                골격근량 +3.8kg
+                            </span>
+                        </div>
+
+                        <!-- Before & After Numerical Data -->
+                        <div class="grid grid-cols-2 gap-2 text-xs bg-black/50 p-3 rounded-xl border border-white/5">
+                            <div class="space-y-1">
+                                <span class="text-zinc-500 text-[10px]">BEFORE (1주 차)</span>
+                                <div class="text-zinc-300 font-medium">체지방률 <span class="text-white font-bold">29.5%</span></div>
+                                <div class="text-zinc-300 font-medium">체형 <span class="text-white font-bold">거북목 및 말린 어깨</span></div>
+                            </div>
+                            <div class="space-y-1 border-l border-white/10 pl-3">
+                                <span class="text-brand-red font-bold text-[10px]">AFTER (12주 차)</span>
+                                <div class="text-white font-medium">체지방률 <span class="text-emerald-400 font-bold">19.8% (-9.7%)</span></div>
+                                <div class="text-white font-medium">체형 <span class="text-brand-red font-bold">직각 어깨 & 탄탄라인</span></div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-zinc-400 italic leading-relaxed">
+                            "오래 앉아 일하며 생긴 구부정한 자세 때문에 늘 허리가 아팠는데, 스포애니 GX 수업과 웨이트를 병행하면서 어깨와 등의 라인이 곧게 펴지고 선명한 11자 복근까지 생겼습니다!"
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Transformation CTA Callout -->
+            <div class="mt-16 glass-card p-8 rounded-3xl border-brand-red/30 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left bg-gradient-to-r from-brand-cardBg via-zinc-900 to-brand-cardBg">
+                <div class="space-y-2">
+                    <h3 class="text-xl sm:text-2xl font-black text-white">다음 드라마틱한 비포&애프터 주인공은 바로 당신입니다.</h3>
+                    <p class="text-xs sm:text-sm text-zinc-400">첫 달 50% 할인 쿠폰과 무료 1:1 PT 체성분 분석 체험으로 가볍게 시작하세요.</p>
+                </div>
+                <button onclick="openModal('quick-start')" class="bg-brand-red hover:bg-brand-redHover text-white font-bold px-8 py-4 rounded-xl shadow-glow text-sm flex items-center gap-2 whitespace-nowrap transform hover:scale-105 transition-all">
+                    <span>나의 변화 시작하기</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Interactive Membership Pricing Cards -->
+    <section id="pricing" class="py-24 bg-zinc-950/60 relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Title -->
+            <div class="text-center space-y-4 max-w-2xl mx-auto mb-12">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-red">MEMBERSHIP PLANS</h2>
+                <p class="text-3xl sm:text-4xl font-black text-white">나에게 딱 맞는<br/><span class="text-gradient-red">맞춤 구독 요금제</span></p>
+                <p class="text-zinc-400 text-sm sm:text-base">부담 없는 베이직부터 전 지점 무제한 이용까지 선택하세요.</p>
+                
+                <!-- Pricing Billing Toggle -->
+                <div class="pt-6 flex items-center justify-center gap-4">
+                    <span id="monthly-label" class="text-sm font-bold text-white">월 정기 구독</span>
+                    <button id="plan-toggle" class="w-14 h-8 bg-brand-red/30 border border-brand-red/50 rounded-full p-1 relative transition-colors focus:outline-none" aria-label="Toggle Pricing Period">
+                        <div id="toggle-circle" class="w-6 h-6 bg-brand-red rounded-full shadow-md transform transition-transform duration-300"></div>
+                    </button>
+                    <span id="annual-label" class="text-sm font-medium text-zinc-400 flex items-center gap-1.5">
+                        12개월 연간권 
+                        <span class="bg-brand-red/20 text-brand-red text-[10px] font-bold px-2 py-0.5 rounded-full border border-brand-red/40">최대 20% 할인</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Pricing Cards Grid -->
+            <div class="grid lg:grid-cols-3 gap-8 items-stretch pt-4">
+                
+                <!-- Plan 1: Basic Plan -->
+                <div class="glass-card rounded-3xl p-8 flex flex-col justify-between space-y-8 border-white/10 hover:border-white/20 transition-all">
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">베이직 플랜</h3>
+                                <p class="text-xs text-zinc-400 mt-1">지정한 1개 지점 집중 이용 회원</p>
+                            </div>
+                            <span class="text-xs bg-white/5 text-zinc-300 px-3 py-1 rounded-full font-medium">기본형</span>
+                        </div>
+
+                        <div class="space-y-1">
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-3xl font-black text-white font-poppins plan-price" data-monthly="39,000" data-annual="31,200">39,000</span>
+                                <span class="text-sm text-zinc-400">원 / 월</span>
+                            </div>
+                            <p class="text-[11px] text-zinc-500">* 부가세 별도 / 가입비 최초 1회 30,000원</p>
+                        </div>
+
+                        <ul class="space-y-3 pt-4 border-t border-white/10 text-sm text-zinc-300">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-emerald-400 text-xs"></i>
+                                <span>지정 등록 지점 1곳 이용</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-emerald-400 text-xs"></i>
+                                <span>기본 최신 헬스 기구 및 웨이트 존</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-emerald-400 text-xs"></i>
+                                <span>운동복 및 샤워실/사우나 이용</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-emerald-400 text-xs"></i>
+                                <span>스포애니 앱 모바일 출입증</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-zinc-500 line-through">
+                                <i class="fa-solid fa-xmark text-zinc-600 text-xs"></i>
+                                <span>전국 타 지점 교차 이용</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openModal('plan-basic')" class="w-full glass-card hover:bg-white/10 text-white font-bold py-3.5 rounded-xl border border-white/15 transition-all text-sm">
+                        베이직 신청하기
+                    </button>
+                </div>
+
+                <!-- Plan 2: Smart Plan (Highlighted BEST) -->
+                <div class="glass-card rounded-3xl p-8 flex flex-col justify-between space-y-8 border-2 border-brand-red shadow-glow relative transform lg:-translate-y-4 bg-gradient-to-b from-brand-cardBg to-zinc-900">
+                    <!-- Recommended Badge -->
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-red text-white text-xs font-black px-4 py-1.5 rounded-full uppercase tracking-wider shadow-md">
+                        BEST RECOMMENDED
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-start pt-2">
+                            <div>
+                                <h3 class="text-2xl font-black text-white">스마트 멤버십</h3>
+                                <p class="text-xs text-brand-red font-semibold mt-1">전국 100여 개 지점 무제한 자유 이용</p>
+                            </div>
+                            <span class="text-xs bg-brand-red/20 text-brand-red border border-brand-red/40 px-3 py-1 rounded-full font-bold">인기 1위</span>
+                        </div>
+
+                        <div class="space-y-1">
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-4xl font-black text-white font-poppins plan-price" data-monthly="49,000" data-annual="39,200">49,000</span>
+                                <span class="text-sm text-zinc-400">원 / 월</span>
+                            </div>
+                            <p class="text-[11px] text-zinc-400">* 첫 달 50% 할인 쿠폰 자동 적용 대상</p>
+                        </div>
+
+                        <ul class="space-y-3 pt-4 border-t border-white/10 text-sm text-zinc-200">
+                            <li class="flex items-center gap-3 font-semibold text-white">
+                                <i class="fa-solid fa-circle-check text-brand-red text-sm"></i>
+                                <span>전국 100여 개 스포애니 직영점 무제한</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-emerald-400 text-xs"></i>
+                                <span>무료 GX 프로그램 참여 (요가, 댄스 등)</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-emerald-400 text-xs"></i>
+                                <span>1:1 P.T 체험권 1회 무료 지급</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-emerald-400 text-xs"></i>
+                                <span>InBody 스마트 체분석 데이터 연동</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-emerald-400 text-xs"></i>
+                                <span>동반 1인 주말 무료 입장 (월 1회)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openModal('plan-smart')" class="w-full bg-brand-red hover:bg-brand-redHover text-white font-black py-4 rounded-xl shadow-glow transition-all text-sm transform hover:scale-[1.02]">
+                        스마트 멤버십 구독하기
+                    </button>
+                </div>
+
+                <!-- Plan 3: PT Package Plan -->
+                <div class="glass-card rounded-3xl p-8 flex flex-col justify-between space-y-8 border-white/10 hover:border-white/20 transition-all">
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">1:1 PT 패키지</h3>
+                                <p class="text-xs text-amber-400 mt-1">전문 트레이너 밀착 케어 플랜</p>
+                            </div>
+                            <span class="text-xs bg-amber-400/10 text-amber-400 border border-amber-400/30 px-3 py-1 rounded-full font-medium">프리미엄</span>
+                        </div>
+
+                        <div class="space-y-1">
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-3xl font-black text-white font-poppins plan-price" data-monthly="149,000" data-annual="129,000">149,000</span>
+                                <span class="text-sm text-zinc-400">원 / 월~</span>
+                            </div>
+                            <p class="text-[11px] text-zinc-500">* 월 2회 1:1 PT 포함 (횟수 추가 가능)</p>
+                        </div>
+
+                        <ul class="space-y-3 pt-4 border-t border-white/10 text-sm text-zinc-300">
+                            <li class="flex items-center gap-3 font-medium text-white">
+                                <i class="fa-solid fa-check text-amber-400 text-xs"></i>
+                                <span>스마트 멤버십 혜택 전체 기본 포함</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-amber-400 text-xs"></i>
+                                <span>전문 트레이너 월 2회 1:1 세션</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-amber-400 text-xs"></i>
+                                <span>개인 맞춤 식단 및 운동 루틴 작성</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-check text-amber-400 text-xs"></i>
+                                <span>개인 전용 락커 무료 제공</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openModal('plan-pt')" class="w-full glass-card hover:bg-white/10 text-white font-bold py-3.5 rounded-xl border border-white/15 transition-all text-sm">
+                        PT 상담 및 구독 신청
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Interactive Branch Finder -->
+    <section id="branch-finder" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-4 max-w-2xl mx-auto mb-12">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-red">BRANCH FINDER</h2>
+                <p class="text-3xl sm:text-4xl font-black text-white">내 주변 가까운<br/><span class="text-gradient-red">스포애니 지점 찾기</span></p>
+                <p class="text-zinc-400 text-sm sm:text-base">전국 100여 개 직영 지점의 위치와 실시간 혼잡도를 확인하세요.</p>
+            </div>
+
+            <!-- Branch Search Dashboard -->
+            <div class="glass-card rounded-3xl p-6 lg:p-8 border-white/10 grid lg:grid-cols-12 gap-8">
+                
+                <!-- Left: Controls & Branch List -->
+                <div class="lg:col-span-5 space-y-6 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <!-- Search Box -->
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400"></i>
+                            <input type="text" id="branch-search" placeholder="지점명 또는 지역명 검색 (예: 강남, 오산, 신촌)" class="w-full bg-zinc-900/90 border border-white/10 rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-brand-red transition-colors">
+                        </div>
+
+                        <!-- Tag Filters -->
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <button class="branch-filter-tag active bg-brand-red text-white font-medium px-3 py-1.5 rounded-lg border border-brand-red" data-filter="all">전체</button>
+                            <button class="branch-filter-tag bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium px-3 py-1.5 rounded-lg border border-white/5 transition-colors" data-filter="24h">#24시간영업</button>
+                            <button class="branch-filter-tag bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium px-3 py-1.5 rounded-lg border border-white/5 transition-colors" data-filter="gx">#GX프로그램</button>
+                            <button class="branch-filter-tag bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium px-3 py-1.5 rounded-lg border border-white/5 transition-colors" data-filter="sauna">#사우나</button>
+                            <button class="branch-filter-tag bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium px-3 py-1.5 rounded-lg border border-white/5 transition-colors" data-filter="parking">#주차가능</button>
+                        </div>
+                    </div>
+
+                    <!-- Branch List Items Container -->
+                    <div id="branch-list" class="space-y-3 max-h-[380px] overflow-y-auto pr-2">
+                        <!-- Items dynamically rendered JS -->
+                    </div>
+
+                    <div class="text-xs text-zinc-500 text-center pt-2 border-t border-white/5">
+                        * 실시간 혼잡도는 수동/자동 출입 태깅 데이터를 기반으로 측정됩니다.
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Mockup Map Box -->
+                <div class="lg:col-span-7 bg-zinc-900 rounded-2xl overflow-hidden relative border border-white/10 min-h-[350px] lg:min-h-[480px] flex items-center justify-center">
+                    <!-- Fake Map Graphic Pattern -->
+                    <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                    
+                    <!-- Simulated Map Lines/Roads -->
+                    <svg class="absolute inset-0 w-full h-full stroke-zinc-700/50 fill-none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M-100 100 Q 200 300, 800 200" stroke-width="8" />
+                        <path d="M200 -50 Q 300 400, 500 700" stroke-width="12" />
+                        <path d="M100 400 L 700 100" stroke-width="6" />
+                    </svg>
+
+                    <!-- Dynamic Map Pins -->
+                    <div id="map-pin-container" class="absolute inset-0">
+                        <!-- Rendered by JS according to selected branch -->
+                    </div>
+
+                    <!-- Map Legend Overlay -->
+                    <div class="absolute bottom-4 right-4 bg-brand-darkBg/90 backdrop-blur-md p-3 rounded-xl border border-white/10 text-xs space-y-1.5">
+                        <div class="text-[10px] text-zinc-400 font-bold mb-1">실시간 혼잡도</div>
+                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span><span class="text-zinc-300">여유 (40% 이하)</span></div>
+                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span class="text-zinc-300">보통 (41~75%)</span></div>
+                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-brand-red"></span><span class="text-zinc-300">혼잡 (76% 이상)</span></div>
+                    </div>
+
+                    <div id="map-branch-info" class="absolute top-4 left-4 bg-brand-darkBg/90 backdrop-blur-md p-4 rounded-xl border border-white/10 text-xs max-w-xs shadow-xl hidden sm:block">
+                        <div class="text-brand-red font-bold text-[10px] uppercase">SELECTED BRANCH</div>
+                        <div id="selected-branch-name" class="text-sm font-bold text-white mt-0.5">강남역점 (24H)</div>
+                        <div id="selected-branch-addr" class="text-zinc-400 text-[11px] mt-1">서울 강남구 테헤란로 124 B1-B2</div>
+                        <div class="mt-2 pt-2 border-t border-white/10 flex items-center justify-between">
+                            <span class="text-zinc-400">운영 상태</span>
+                            <span class="text-emerald-400 font-bold">24시간 영업 중</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: App Experience Showcase -->
+    <section id="app-experience" class="py-24 bg-zinc-950/80 border-t border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left: App Features Accordion / Tabs -->
+                <div class="lg:col-span-6 space-y-8">
+                    <div class="space-y-3">
+                        <h2 class="text-xs font-bold uppercase tracking-widest text-brand-red">SPOANY APP 2.0</h2>
+                        <p class="text-3xl sm:text-4xl font-black text-white">운동 시작의 모든 순간,<br/><span class="text-gradient-red">스마트한 앱 하나로</span></p>
+                        <p class="text-zinc-400 text-sm sm:text-base">카드 소지 없이 스마트폰으로 완성되는 스마트 피트니스 라이프</p>
+                    </div>
+
+                    <!-- Interactive App Features List -->
+                    <div class="space-y-4">
+                        <div class="app-tab active p-5 rounded-2xl glass-card border-brand-red/40 cursor-pointer transition-all" data-app-tab="0">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-brand-red/20 text-brand-red flex items-center justify-center font-bold text-lg">01</div>
+                                <div>
+                                    <h4 class="font-bold text-white text-base">스마트 바코드 1초 비대면 출입</h4>
+                                    <p class="text-xs text-zinc-400 mt-1">실물 카드 없이 전 지점 스피드 게이트 터치리스 출입</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="app-tab p-5 rounded-2xl glass-card border-white/5 hover:border-white/20 cursor-pointer transition-all opacity-70" data-app-tab="1">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-white/5 text-zinc-400 flex items-center justify-center font-bold text-lg">02</div>
+                                <div>
+                                    <h4 class="font-bold text-white text-base">InBody 측정 데이터 자동 리포트</h4>
+                                    <p class="text-xs text-zinc-400 mt-1">체성분 변화 그래프 추적 및 AI 골격근/체지방 분석</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="app-tab p-5 rounded-2xl glass-card border-white/5 hover:border-white/20 cursor-pointer transition-all opacity-70" data-app-tab="2">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-white/5 text-zinc-400 flex items-center justify-center font-bold text-lg">03</div>
+                                <div>
+                                    <h4 class="font-bold text-white text-base">GX 수업 & 1:1 PT 모바일 원터치 예약</h4>
+                                    <p class="text-xs text-zinc-400 mt-1">요가, 줌바, 필라테스 타임테이블 확인 및 즉시 예약</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Dynamic Screen Preview -->
+                <div class="lg:col-span-6 flex justify-center">
+                    <div class="glass-card p-6 rounded-3xl border-white/10 w-full max-w-md space-y-6">
+                        <div id="app-preview-content" class="space-y-4">
+                            <!-- Preview 01 Active -->
+                            <div class="app-preview-screen space-y-4">
+                                <div class="flex justify-between items-center text-xs text-zinc-400">
+                                    <span>모바일 출입 카드</span>
+                                    <span class="text-emerald-400 flex items-center gap-1"><i class="fa-solid fa-wifi"></i> 연결됨</span>
+                                </div>
+                                <div class="bg-black/60 p-6 rounded-2xl text-center border border-white/10 space-y-4">
+                                    <i class="fa-solid fa-qrcode text-5xl text-brand-red animate-pulse"></i>
+                                    <div class="text-sm font-bold text-white">리더기에 앱 바코드를 찍어주세요</div>
+                                    <div class="text-[11px] text-zinc-500">전국 100개 직영 지점 호환</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: FAQ Accordion -->
+    <section id="faq" class="py-24 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-4 mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-red">FAQ</h2>
+                <p class="text-3xl sm:text-4xl font-black text-white">자주 묻는 질문</p>
+                <p class="text-zinc-400 text-sm">구독 서비스 이용 관련 궁금증을 빠르게 해결해 드립니다.</p>
+            </div>
+
+            <!-- Accordion List -->
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="glass-card rounded-2xl border-white/10 overflow-hidden transition-all">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center gap-4 focus:outline-none">
+                        <span class="font-bold text-white text-base">구독 해지는 어떻게 신청하나요? 위약금이 있나요?</span>
+                        <i class="fa-solid fa-chevron-down text-zinc-400 text-sm transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-4">
+                        스포애니 앱 내 '마이페이지 > 구독 관리' 메뉴에서 결제 예정일 3일 전까지 클릭 한 번으로 간편하게 해지하실 수 있습니다. 월 정기 구독형 멤버십은 별도의 계약 약정 기간이 없으므로 해지 시 위약금이 전혀 발생하지 않습니다.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="glass-card rounded-2xl border-white/10 overflow-hidden transition-all">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center gap-4 focus:outline-none">
+                        <span class="font-bold text-white text-base">스마트 멤버십 가입 시 전국 지점 이용은 바로 가능한가요?</span>
+                        <i class="fa-solid fa-chevron-down text-zinc-400 text-sm transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-4">
+                        네, 스마트 멤버십 구독 즉시 스포애니 앱에 바코드 스마트 회원권이 실시간으로 발급됩니다. 별도의 지점 방문 등록 절차 없이 전국 100여 개 직영 스포애니 지점의 입구 스피드 게이트에 바코드를 스캔하여 즉시 이용하실 수 있습니다.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="glass-card rounded-2xl border-white/10 overflow-hidden transition-all">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center gap-4 focus:outline-none">
+                        <span class="font-bold text-white text-base">출장이나 사정이 생겨 쉬고 싶을 때 일시정지(휴회)가 되나요?</span>
+                        <i class="fa-solid fa-chevron-down text-zinc-400 text-sm transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-4">
+                        네, 연간 최대 60일까지 앱에서 자유롭게 일시정지(휴회)를 신청하실 수 있습니다. 정지하신 기간만큼 결제 주기 및 서비스 이용 가능 일수가 자동으로 이월 처리됩니다.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="glass-card rounded-2xl border-white/10 overflow-hidden transition-all">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center gap-4 focus:outline-none">
+                        <span class="font-bold text-white text-base">운동복과 타월, 사우나 이용 요금은 별도인가요?</span>
+                        <i class="fa-solid fa-chevron-down text-zinc-400 text-sm transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-4">
+                        아닙니다. 스포애니 구독 멤버십 회원은 쾌적한 운동 타월, 최고급 샤워실 및 사우나(사우나 시설 보유 지점 기준) 이용이 무료 기본 제공됩니다. (개인 라커는 필요 시 옵션 선택 가능)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-zinc-500 text-xs border-t border-white/10 py-16 pb-28 md:pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <!-- Logo -->
+                <a href="#" class="font-poppins font-black text-2xl text-white">SPO<span class="text-brand-red">ANY</span></a>
+                <!-- Links -->
+                <div class="flex flex-wrap gap-6 text-zinc-400 font-medium">
+                    <a href="#" class="hover:text-white transition-colors">이용약관</a>
+                    <a href="#" class="hover:text-white transition-colors text-white font-bold">개인정보처리방침</a>
+                    <a href="#" class="hover:text-white transition-colors">구독서비스 약관</a>
+                    <a href="#" class="hover:text-white transition-colors">지점 제휴문의</a>
+                    <a href="#" class="hover:text-white transition-colors">고객센터</a>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 space-y-3 leading-relaxed">
+                <p>(주)KD스포츠 | 대표이사: 김경덕 | 사업자등록번호: 214-88-82910 | 통신판매업신고: 제2023-서울강남-0192호</p>
+                <p>주소: 서울특별시 강남구 테헤란로 124 KD타워 8층 (스포애니 본사)</p>
+                <p>고객센터: 1588-4981 (평일 09:00 ~ 18:00 운영, 주말 및 공휴일 휴무)</p>
+                <p class="text-zinc-600 pt-2">© SPOANY KD SPORTS Inc. All rights reserved. Designed for SpoAny Redesign Project.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky Bottom Bar -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-brand-darkBg/95 backdrop-blur-xl border-t border-white/15 p-3 flex items-center justify-between gap-3 shadow-2xl">
+        <div class="pl-2">
+            <div class="text-[10px] text-brand-red font-bold uppercase">첫 달 50% 할인 쿠폰</div>
+            <div class="text-xs font-black text-white">스마트 멤버십 <span class="text-brand-red">월 24,500원~</span></div>
+        </div>
+        <button onclick="openModal('quick-start')" class="bg-brand-red text-white font-bold text-xs px-5 py-3 rounded-xl shadow-glow">
+            지금 시작하기
+        </button>
+    </div>
+
+    <!-- Interactive Modal Container -->
+    <div id="modal-backdrop" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div id="modal-box" class="glass-card rounded-3xl p-6 sm:p-8 max-w-md w-full border-brand-red/40 space-y-6 relative transform transition-all scale-95 opacity-0">
+            <button onclick="closeModal()" class="absolute top-5 right-5 text-zinc-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="space-y-2">
+                <span class="text-xs font-bold text-brand-red uppercase tracking-wider">SpoAny Subscription</span>
+                <h3 id="modal-title" class="text-2xl font-black text-white">스포애니 구독 시작하기</h3>
+                <p id="modal-desc" class="text-xs text-zinc-400">간편 가입 후 첫 달 50% 할인 혜택으로 자유롭게 이용해보세요.</p>
+            </div>
+
+            <!-- Form Mock -->
+            <form onsubmit="handleModalSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-zinc-300 font-medium mb-1.5">이름</label>
+                    <input type="text" required placeholder="홍길동" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-red">
+                </div>
+                <div>
+                    <label class="block text-xs text-zinc-300 font-medium mb-1.5">휴대폰 번호</label>
+                    <input type="tel" required placeholder="010-0000-0000" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-red">
+                </div>
+                <div>
+                    <label class="block text-xs text-zinc-300 font-medium mb-1.5">희망 주 이용 지점</label>
+                    <select class="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-red">
+                        <option>강남역점 (24H)</option>
+                        <option>오산시청점 (24H)</option>
+                        <option>신촌점 (24H)</option>
+                        <option>여의도점</option>
+                        <option>판교점</option>
+                    </select>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full bg-brand-red hover:bg-brand-redHover text-white font-bold py-3.5 rounded-xl shadow-glow transition-all text-sm">
+                        혜택받고 1초 만에 구독 신청
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="fixed top-24 right-5 z-50 bg-brand-cardBg border border-emerald-500/50 text-white text-xs px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 transform translate-x-72 opacity-0 transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+        <div>
+            <div id="toast-title" class="font-bold">신청이 완료되었습니다!</div>
+            <div id="toast-msg" class="text-zinc-400 text-[11px]">카카오톡으로 등록 안내 메시지가 발송됩니다.</div>
+        </div>
+    </div>
+
+    <!-- Interactive Logic JavaScript -->
+    <script>
+        // 1. Mobile Navigation Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile drawer on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Pricing Plan Toggle (Monthly vs Annual)
+        const planToggleBtn = document.getElementById('plan-toggle');
+        const toggleCircle = document.getElementById('toggle-circle');
+        const monthlyLabel = document.getElementById('monthly-label');
+        const annualLabel = document.getElementById('annual-label');
+        const priceElements = document.querySelectorAll('.plan-price');
+        let isAnnual = false;
+
+        planToggleBtn.addEventListener('click', () => {
+            isAnnual = !isAnnual;
+            if (isAnnual) {
+                toggleCircle.classList.add('translate-x-6');
+                monthlyLabel.classList.remove('text-white', 'font-bold');
+                monthlyLabel.classList.add('text-zinc-400', 'font-medium');
+                annualLabel.classList.remove('text-zinc-400', 'font-medium');
+                annualLabel.classList.add('text-white', 'font-bold');
+            } else {
+                toggleCircle.classList.remove('translate-x-6');
+                monthlyLabel.classList.add('text-white', 'font-bold');
+                monthlyLabel.classList.remove('text-zinc-400', 'font-medium');
+                annualLabel.classList.add('text-zinc-400', 'font-medium');
+                annualLabel.classList.remove('text-white', 'font-bold');
+            }
+
+            // Animate Price Changes
+            priceElements.forEach(el => {
+                const targetPrice = isAnnual ? el.getAttribute('data-annual') : el.getAttribute('data-monthly');
+                el.innerText = targetPrice;
+            });
+        });
+
+        // 3. Branch Finder Interactive Dataset & Filtering
+        const branches = [
+            { id: 1, name: "강남역점 (24H)", addr: "서울 강남구 테헤란로 124 B1-B2", crowd: "보통", level: "medium", tags: ["24h", "gx", "sauna", "parking"], coords: { top: '35%', left: '42%' } },
+            { id: 2, name: "오산시청점 (24H)", addr: "경기 오산시 성호대로 93 3층", crowd: "여유", level: "low", tags: ["24h", "parking", "sauna"], coords: { top: '65%', left: '48%' } },
+            { id: 3, name: "신촌점 (24H)", addr: "서울 서대문구 신촌로 73 B1", crowd: "혼잡", level: "high", tags: ["24h", "gx"], coords: { top: '28%', left: '32%' } },
+            { id: 4, name: "여의도점", addr: "서울 영등포구 국제금융로 20 B2", crowd: "보통", level: "medium", tags: ["gx", "parking"], coords: { top: '40%', left: '30%' } },
+            { id: 5, name: "판교역점 (24H)", addr: "경기 성남시 분당구 판교역로 160", crowd: "여유", level: "low", tags: ["24h", "gx", "sauna", "parking"], coords: { top: '52%', left: '55%' } }
+        ];
+
+        const branchListEl = document.getElementById('branch-list');
+        const mapPinContainer = document.getElementById('map-pin-container');
+        const searchInput = document.getElementById('branch-search');
+        const filterBtns = document.querySelectorAll('.branch-filter-tag');
+
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        function renderBranches() {
+            branchListEl.innerHTML = '';
+            mapPinContainer.innerHTML = '';
+
+            const filtered = branches.filter(b => {
+                const matchesFilter = currentFilter === 'all' || b.tags.includes(currentFilter);
+                const matchesSearch = b.name.includes(currentSearch) || b.addr.includes(currentSearch);
+                return matchesFilter && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                branchListEl.innerHTML = '<div class="text-xs text-zinc-500 text-center py-8">검색 조건에 일치하는 지점이 없습니다.</div>';
+                return;
+            }
+
+            filtered.forEach((branch, index) => {
+                // Badge color
+                let badgeClass = 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30';
+                if(branch.level === 'medium') badgeClass = 'bg-amber-500/10 text-amber-400 border-amber-500/30';
+                if(branch.level === 'high') badgeClass = 'bg-brand-red/10 text-brand-red border-brand-red/30';
+
+                // Render List Card
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-xl glass-card border-white/5 hover:border-brand-red/40 cursor-pointer transition-all flex items-center justify-between ${index === 0 ? 'border-brand-red/50 bg-white/5' : ''}`;
+                card.onclick = () => selectBranch(branch, card);
+                card.innerHTML = `
+                    <div class="space-y-1">
+                        <div class="text-sm font-bold text-white flex items-center gap-2">
+                            <span>${branch.name}</span>
+                        </div>
+                        <div class="text-xs text-zinc-400 truncate max-w-[180px] sm:max-w-[220px]">${branch.addr}</div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-[10px] font-bold px-2 py-1 rounded-md border ${badgeClass}">${branch.crowd}</span>
+                    </div>
+                `;
+                branchListEl.appendChild(card);
+
+                // Render Pin on Map Graphic
+                const pin = document.createElement('div');
+                pin.className = 'absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer group';
+                pin.style.top = branch.coords.top;
+                pin.style.left = branch.coords.left;
+                pin.onclick = () => selectBranch(branch, card);
+                
+                let pinBg = 'bg-emerald-400';
+                if(branch.level === 'medium') pinBg = 'bg-amber-400';
+                if(branch.level === 'high') pinBg = 'bg-brand-red';
+
+                pin.innerHTML = `
+                    <div class="relative flex items-center justify-center">
+                        <span class="animate-ping absolute inline-flex h-8 w-8 rounded-full ${pinBg} opacity-30"></span>
+                        <div class="w-7 h-7 rounded-full ${pinBg} text-black font-bold text-xs flex items-center justify-center shadow-lg transform group-hover:scale-125 transition-transform">
+                            <i class="fa-solid fa-dumbbell text-[10px]"></i>
+                        </div>
+                    </div>
+                `;
+                mapPinContainer.appendChild(pin);
+            });
+
+            // Auto-select first result
+            if(filtered.length > 0) {
+                updateMapCard(filtered[0]);
+            }
+        }
+
+        function selectBranch(branch, cardEl) {
+            document.querySelectorAll('#branch-list > div').forEach(c => c.classList.remove('border-brand-red/50', 'bg-white/5'));
+            if(cardEl) cardEl.classList.add('border-brand-red/50', 'bg-white/5');
+            updateMapCard(branch);
+        }
+
+        function updateMapCard(branch) {
+            document.getElementById('selected-branch-name').innerText = branch.name;
+            document.getElementById('selected-branch-addr').innerText = branch.addr;
+        }
+
+        // Search Input Event
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value.trim();
+            renderBranches();
+        });
+
+        // Filter Tags Events
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-brand-red', 'text-white', 'border-brand-red');
+                    b.classList.add('bg-zinc-800', 'text-zinc-300');
+                });
+                btn.classList.add('active', 'bg-brand-red', 'text-white', 'border-brand-red');
+                btn.classList.remove('bg-zinc-800', 'text-zinc-300');
+
+                currentFilter = btn.getAttribute('data-filter');
+                renderBranches();
+            });
+        });
+
+        // Initialize Branch List
+        renderBranches();
+
+        // Interactive Before & After Image Comparison Slider Logic
+        function initBeforeAfterSliders() {
+            const sliders = document.querySelectorAll('.ba-slider');
+
+            sliders.forEach(slider => {
+                const overlay = slider.querySelector('.before-overlay');
+                const handle = slider.querySelector('.slider-handle');
+                let isDragging = false;
+
+                function setSliderPosition(x) {
+                    const rect = slider.getBoundingClientRect();
+                    let position = x - rect.left;
+
+                    // Clamp between 0% and 100%
+                    if (position < 0) position = 0;
+                    if (position > rect.width) position = rect.width;
+
+                    const percentage = (position / rect.width) * 100;
+                    overlay.style.width = `${percentage}%`;
+                    handle.style.left = `${percentage}%`;
+                }
+
+                // Mouse Events
+                slider.addEventListener('mousedown', (e) => {
+                    isDragging = true;
+                    setSliderPosition(e.clientX);
+                });
+
+                window.addEventListener('mousemove', (e) => {
+                    if (!isDragging) return;
+                    setSliderPosition(e.clientX);
+                });
+
+                window.addEventListener('mouseup', () => {
+                    isDragging = false;
+                });
+
+                // Touch Events for Mobile
+                slider.addEventListener('touchstart', (e) => {
+                    isDragging = true;
+                    if (e.touches[0]) setSliderPosition(e.touches[0].clientX);
+                });
+
+                window.addEventListener('touchmove', (e) => {
+                    if (!isDragging) return;
+                    if (e.touches[0]) setSliderPosition(e.touches[0].clientX);
+                });
+
+                window.addEventListener('touchend', () => {
+                    isDragging = false;
+                });
+            });
+        }
+
+        // Initialize Slider Interactions
+        initBeforeAfterSliders();
+
+        // 4. App Tab Switcher
+        const appTabs = document.querySelectorAll('.app-tab');
+        const previewContent = document.getElementById('app-preview-content');
+
+        const appPreviews = [
+            `
+            <div class="space-y-4">
+                <div class="flex justify-between items-center text-xs text-zinc-400">
+                    <span>모바일 출입 바코드</span>
+                    <span class="text-emerald-400 flex items-center gap-1"><i class="fa-solid fa-wifi"></i> 실시간 연동</span>
+                </div>
+                <div class="bg-black/80 p-6 rounded-2xl text-center border border-white/10 space-y-4">
+                    <i class="fa-solid fa-qrcode text-6xl text-brand-red animate-pulse"></i>
+                    <div class="text-sm font-bold text-white">스피드게이트 바코드 스캔</div>
+                    <p class="text-[11px] text-zinc-400">태깅 즉시 전국 스포애니 어디서나 출입 가능</p>
+                </div>
+            </div>
+            `,
+            `
+            <div class="space-y-4">
+                <div class="flex justify-between items-center text-xs text-zinc-400">
+                    <span>InBody 스마트 체분석</span>
+                    <span class="text-brand-red font-bold">최근 측정: 어제</span>
+                </div>
+                <div class="bg-black/80 p-5 rounded-2xl border border-white/10 space-y-3">
+                    <div class="flex justify-between text-xs">
+                        <span class="text-zinc-400">골격근량</span>
+                        <span class="text-white font-bold">34.2kg <span class="text-emerald-400 text-[10px]">▲ 0.8kg</span></span>
+                    </div>
+                    <div class="w-full bg-zinc-800 h-2 rounded-full overflow-hidden">
+                        <div class="bg-brand-red h-full w-[72%]"></div>
+                    </div>
+                    <div class="flex justify-between text-xs pt-2">
+                        <span class="text-zinc-400">체지방률</span>
+                        <span class="text-white font-bold">15.4% <span class="text-emerald-400 text-[10px]">▼ 1.2%</span></span>
+                    </div>
+                    <div class="w-full bg-zinc-800 h-2 rounded-full overflow-hidden">
+                        <div class="bg-emerald-400 h-full w-[45%]"></div>
+                    </div>
+                </div>
+            </div>
+            `,
+            `
+            <div class="space-y-4">
+                <div class="flex justify-between items-center text-xs text-zinc-400">
+                    <span>실시간 GX/PT 원터치 예약</span>
+                    <span class="text-xs bg-brand-red/20 text-brand-red px-2 py-0.5 rounded font-bold">이번 주</span>
+                </div>
+                <div class="bg-black/80 p-4 rounded-2xl border border-white/10 space-y-2">
+                    <div class="flex items-center justify-between p-2 rounded-xl bg-white/5">
+                        <div>
+                            <div class="text-xs font-bold text-white">힐링 요가 클래스</div>
+                            <div class="text-[10px] text-zinc-400">오늘 19:00 | 강남역점 GX룸</div>
+                        </div>
+                        <span class="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded font-bold">예약 완료</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2 rounded-xl bg-white/5">
+                        <div>
+                            <div class="text-xs font-bold text-white">1:1 PT 세션 (이수진 트레이너)</div>
+                            <div class="text-[10px] text-zinc-400">내일 20:00 | 웨이트 존</div>
+                        </div>
+                        <span class="text-[10px] bg-brand-red/20 text-brand-red px-2 py-1 rounded font-bold">대기 확정</span>
+                    </div>
+                </div>
+            </div>
+            `
+        ];
+
+        appTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                appTabs.forEach(t => {
+                    t.classList.remove('active', 'border-brand-red/40');
+                    t.classList.add('border-white/5', 'opacity-70');
+                    t.querySelector('.w-10').classList.remove('bg-brand-red/20', 'text-brand-red');
+                    t.querySelector('.w-10').classList.add('bg-white/5', 'text-zinc-400');
+                });
+
+                tab.classList.add('active', 'border-brand-red/40');
+                tab.classList.remove('border-white/5', 'opacity-70');
+                tab.querySelector('.w-10').classList.add('bg-brand-red/20', 'text-brand-red');
+
+                const index = tab.getAttribute('data-app-tab');
+                previewContent.innerHTML = appPreviews[index];
+            });
+        });
+
+        // 5. FAQ Accordion Toggle
+        const faqBtns = document.querySelectorAll('.faq-btn');
+        faqBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('i');
+
+                const isOpen = !content.classList.contains('hidden');
+
+                // Close all
+                document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+                document.querySelectorAll('.faq-btn i').forEach(i => i.classList.remove('rotate-180'));
+
+                if(!isOpen) {
+                    content.classList.remove('hidden');
+                    icon.classList.add('rotate-180');
+                }
+            });
+        });
+
+        // 6. Number Counter Animation for Live Stats
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                let count = 0;
+                const speed = target / 50;
+
+                const updateCount = () => {
+                    count += speed;
+                    if(count < target) {
+                        counter.innerText = Math.ceil(count);
+                        setTimeout(updateCount, 30);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+
+            // Formatted numbers (e.g. 1,200,000)
+            const formattedCounters = document.querySelectorAll('.counter-formatted');
+            formattedCounters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                let count = 0;
+                const speed = target / 40;
+
+                const updateCount = () => {
+                    count += speed;
+                    if(count < target) {
+                        counter.innerText = Math.ceil(count).toLocaleString();
+                        setTimeout(updateCount, 30);
+                    } else {
+                        counter.innerText = target.toLocaleString();
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        // Trigger Counter on Scroll
+        let counterAnimated = false;
+        window.addEventListener('scroll', () => {
+            const statsSection = document.querySelector('.counter');
+            if(statsSection) {
+                const position = statsSection.getBoundingClientRect().top;
+                const screenHeight = window.innerHeight;
+                if(position < screenHeight && !counterAnimated) {
+                    animateCounters();
+                    counterAnimated = true;
+                }
+            }
+        });
+
+        // 7. Modal & Toast Notifications Logic
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const modalBox = document.getElementById('modal-box');
+        const modalTitle = document.getElementById('modal-title');
+
+        function openModal(type) {
+            if(type === 'plan-smart') {
+                modalTitle.innerText = "스마트 멤버십 구독 신청";
+            } else if(type === 'plan-basic') {
+                modalTitle.innerText = "베이직 플랜 신청";
+            } else if(type === 'plan-pt') {
+                modalTitle.innerText = "1:1 PT 패키지 상담 신청";
+            } else {
+                modalTitle.innerText = "스포애니 구독 시작하기";
+            }
+
+            modalBackdrop.classList.remove('hidden');
+            setTimeout(() => {
+                modalBox.classList.remove('scale-95', 'opacity-0');
+                modalBox.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modalBox.classList.remove('scale-100', 'opacity-100');
+            modalBox.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modalBackdrop.classList.add('hidden');
+            }, 200);
+        }
+
+        modalBackdrop.addEventListener('click', (e) => {
+            if(e.target === modalBackdrop) closeModal();
+        });
+
+        function handleModalSubmit(e) {
+            e.preventDefault();
+            closeModal();
+            showToast("구독 신청이 완료되었습니다!", "선택하신 지점에서 카카오톡 안내를 보내드립니다.");
+        }
+
+        function showToast(title, msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-msg').innerText = msg;
+
+            toast.classList.remove('translate-x-72', 'opacity-0');
+            toast.classList.add('translate-x-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-x-0', 'opacity-100');
+                toast.classList.add('translate-x-72', 'opacity-0');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
